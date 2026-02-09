@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroSmart — Խելացի ջերմոցներ</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f7f6;
+  color: #1e2b28;
+  scroll-behavior: smooth;
+}
+
+/* HEADER */
+header {
+  position: sticky;
+  top: 0;
+  background: #ffffff;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  z-index: 100;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f7a5b;
+  cursor: pointer;
+}
+
+/* MENU */
+nav {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+nav a, nav button {
+  background: none;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  color: #1e2b28;
+}
+
+.primary {
+  background: #1f7a5b;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+/* HAMBURGER */
+.menu-btn {
+  display: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  padding: 90px 16px;
+  text-align: center;
+  color: white;
+  background:
+    linear-gradient(rgba(31,122,91,.75),rgba(31,122,91,.75)),
+    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuKDe3ayLnG-NXFOE2FvYOFPVNIv_z6b7TqQ&s")
+    center/cover no-repeat;
+}
+
+.hero h1 {
+  font-size: 28px;
+}
+
+.hero p {
+  font-size: 16px;
+  max-width: 600px;
+  margin: 16px auto 0;
+}
+
+/* SECTIONS */
+section {
+  padding: 60px 16px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+h2 {
+  color: #1f7a5b;
+  font-size: 26px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+/* CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 16px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.06);
+  transition: transform .3s;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+/* MAP */
+.map {
+  height: 180px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* INFO */
+.info {
+  max-width: 800px;
+  margin: auto;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* FOOTER */
+footer {
+  background: #182422;
+  color: white;
+  text-align: center;
+  padding: 30px 16px;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  max-width: 320px;
+  margin: 100px auto;
+  border-radius: 12px;
+}
+
+/* DESKTOP */
+@media (min-width: 900px) {
+  .hero h1 { font-size: 42px; }
+  .hero p { font-size: 18px; }
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* MOBILE MENU */
+@media (max-width: 768px) {
+  nav {
+    position: absolute;
+    top: 64px;
+    right: 0;
+    background: white;
+    flex-direction: column;
+    padding: 16px;
+    width: 100%;
+    display: none;
+  }
+
+  nav.show {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+}
+</style>
+</head>
+
+<body id="home">
+
+<header>
+  <div class="logo" onclick="goHome()">AgroSmart</div>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  <nav id="menu">
+    <a href="#regions" onclick="toggleMenu()">Տարածաշրջաններ</a>
+    <a href="#about" onclick="toggleMenu()">Մեր մասին</a>
+    <a href="#contact" onclick="toggleMenu()">Հետադարձ կապ</a>
+    <button onclick="openModal('login')">Մուտք</button>
+    <button class="primary" onclick="openModal('register')">Գրանցում</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Խելացի ջերմոցներ՝ նոր սերնդի գյուղատնտեսություն</h1>
+  <p>
+    Ավտոմատացված միջավայր, մաքուր օդ,
+    վերահսկվող ջերմաստիճան և կայուն արտադրություն։
+  </p>
+</div>
+
+<section id="regions">
+<h2>Տարածաշրջաններ</h2>
+
+<div class="cards">
+  <div class="card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kanakeravan.jpg/960px-Kanakeravan.jpg">
+    <h3>Զովունի – Քանաքեռավան</h3>
+    <p>Օդի ֆիլտրում, ջերմաստիճանի վերահսկում</p>
+    <div id="map1" class="map"></div>
+  </div>
+
+  <div class="card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Ptghni%2C_4_July_2017.jpg">
+    <h3>Պտղնի</h3>
+    <p>CO₂ կառավարում, խելացի ոռոգում</p>
+    <div id="map2" class="map"></div>
+  </div>
+
+  <div class="card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/Nayiri_region_%28Arm.SSR%29.png">
+    <h3>Նաիրիի տարածաշրջան</h3>
+    <p>Տվյալահեն վերահսկում, կայուն արտադրություն</p>
+    <div id="map3" class="map"></div>
+  </div>
+</div>
+</section>
+
+<section id="about">
+<h2>Խելացի ջերմոցների գործունեությունը</h2>
+<div class="info">
+Խելացի ջերմոցները ապահովում են մաքուր օդի շրջանառություն,
+բազմաստիճան ֆիլտրում, խոնավության և CO₂-ի ճշգրիտ կառավարում։
+Սենսորները հավաքում են տվյալներ 24/7 ռեժիմով,
+իսկ համակարգը ավտոմատ կերպով արձագանքում է փոփոխություններին։
+</div>
+</section>
+
+<section id="contact">
+<h2>Հետադարձ կապ</h2>
+<div class="info">
+info@agrosmart.am<br>
++374 77 123456
+</div>
+</section>
+
+<footer>
+© 2026 AgroSmart
+</footer>
+
+<!-- MODALS -->
+<div class="modal" id="login">
+  <div class="modal-content">
+    <h3>Մուտք</h3>
+    <input placeholder="Email">
+    <input type="password" placeholder="Գաղտնաբառ">
+    <button class="primary">Մուտք</button>
+    <p onclick="closeModal()">Փակել</p>
+  </div>
+</div>
+
+<div class="modal" id="register">
+  <div class="modal-content">
+    <h3>Գրանցում</h3>
+    <input placeholder="Անուն">
+    <input placeholder="Email">
+    <input type="password" placeholder="Գաղտնաբառ">
+    <button class="primary">Գրանցվել</button>
+    <p onclick="closeModal()">Փակել</p>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+function goHome(){ location.href="#home"; }
+function openModal(id){ document.getElementById(id).style.display="block"; }
+function closeModal(){ document.querySelectorAll(".modal").forEach(m=>m.style.display="none"); }
+function toggleMenu(){ document.getElementById("menu").classList.toggle("show"); }
+
+function initMap(id, lat, lng){
+  const map = L.map(id).setView([lat,lng],13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+  L.marker([lat,lng]).addTo(map);
+}
+
+initMap("map1",40.21,44.53);
+initMap("map2",40.22,44.56);
+initMap("map3",40.33,44.38);
+</script>
+
+</body>
+</html>
